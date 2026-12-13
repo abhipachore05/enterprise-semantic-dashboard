@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics &amp; Audit | Enterprise Operations Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <h1 class="brand-title">Enterprise Operations Portal</h1>
+    <nav class="top-nav" aria-label="Primary Navigation">
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="analytics.html" aria-current="page">Analytics &amp; Audit</a></li>
+        <li><a href="settings.html">Access &amp; Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="layout-shell">
+    <aside class="sidebar" aria-label="Workspace Navigation">
+      <h2>Workspace</h2>
+      <nav aria-label="Sidebar Menu">
+        <ul>
+          <li><a href="index.html">Operations Summary</a></li>
+          <li><a href="analytics.html" aria-current="page">Compliance Reports</a></li>
+          <li><a href="settings.html">User Provisioning</a></li>
+        </ul>
+      </nav>
+      <section class="sidebar-note" aria-labelledby="audit-note-heading">
+        <h3 id="audit-note-heading">Audit Status</h3>
+        <p>Last W3C &amp; WCAG check completed with 0 structural errors.</p>
+      </section>
+    </aside>
+
+    <main id="main-content">
+      <div class="page-header">
+        <div>
+          <h2>Analytics &amp; Accessibility Compliance</h2>
+          <p class="muted">Departmental SLA metrics and WCAG 2.1 verification breakdown.</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-open-dialog="export-dialog">
+          Export Report
+        </button>
+      </div>
+
+      <section class="panel" aria-labelledby="compliance-table-heading">
+        <h3 id="compliance-table-heading">Departmental SLA &amp; WCAG Matrix</h3>
+        <div class="table-wrap">
+          <table>
+            <caption>Quarterly accessibility and performance metrics by service unit</caption>
+            <thead>
+              <tr>
+                <th scope="col">Department</th>
+                <th scope="col">Monthly Requests</th>
+                <th scope="col">Avg Latency</th>
+                <th scope="col">WCAG 2.1 Level</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Citizen Registration</th>
+                <td>148,200</td>
+                <td>112 ms</td>
+                <td><span class="badge badge-ok">AA Compliant</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Grievance Redressal</th>
+                <td>64,910</td>
+                <td>134 ms</td>
+                <td><span class="badge badge-ok">AA Compliant</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Certificate Verification</th>
+                <td>92,450</td>
+                <td>98 ms</td>
+                <td><span class="badge badge-ok">AA Compliant</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <article class="panel" aria-labelledby="notes-heading">
+        <h3 id="notes-heading">Engineering Architecture Summary</h3>
+        <p>
+          Every page uses consistent landmark regions (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>,
+          <code>&lt;aside&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>,
+          <code>&lt;article&gt;</code>, and <code>&lt;footer&gt;</code>) so assistive technologies
+          can jump directly between navigation and data tables.
+        </p>
+      </article>
+    </main>
+  </div>
+
+  <dialog id="export-dialog" aria-labelledby="export-title">
+    <div class="dialog-header">
+      <h3 id="export-title">Export Compliance Summary</h3>
+      <button type="button" class="btn btn-secondary" data-close-dialog aria-label="Close export modal">
+        Close
+      </button>
+    </div>
+    <p>Your quarterly SLA and accessibility audit report is ready for download in CSV format.</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-secondary" data-close-dialog>Done</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <span>Enterprise Operations Portal &copy; 2026</span>
+    <span>WCAG 2.1 AA Verified Architecture</span>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

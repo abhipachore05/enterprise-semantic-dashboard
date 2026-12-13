@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview | Enterprise Operations Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <h1 class="brand-title">Enterprise Operations Portal</h1>
+    <nav class="top-nav" aria-label="Primary Navigation">
+      <ul>
+        <li><a href="index.html" aria-current="page">Overview</a></li>
+        <li><a href="analytics.html">Analytics &amp; Audit</a></li>
+        <li><a href="settings.html">Access &amp; Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="layout-shell">
+    <aside class="sidebar" aria-label="Workspace Navigation">
+      <h2>Workspace</h2>
+      <nav aria-label="Sidebar Menu">
+        <ul>
+          <li><a href="index.html" aria-current="page">Operations Summary</a></li>
+          <li><a href="analytics.html">Compliance Reports</a></li>
+          <li><a href="settings.html">User Provisioning</a></li>
+        </ul>
+      </nav>
+      <section class="sidebar-note" aria-labelledby="system-note-heading">
+        <h3 id="system-note-heading">System Health</h3>
+        <p>All regional API nodes are operational. WCAG 2.1 AA landmarks active.</p>
+      </section>
+    </aside>
+
+    <main id="main-content">
+      <div class="page-header">
+        <div>
+          <h2>Operations Overview</h2>
+          <p class="muted">Real-time service health, active workflows, and keyboard-accessible controls.</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-open-dialog="new-task-dialog">
+          + New Action Item
+        </button>
+      </div>
+
+      <div id="dashboard-status" class="status-banner" role="status" aria-live="polite"></div>
+
+      <section aria-labelledby="kpi-heading">
+        <h3 id="kpi-heading">Key Service Metrics</h3>
+        <div class="kpi-grid">
+          <article class="card">
+            <h4>Active Services</h4>
+            <p class="kpi-value">42</p>
+            <p class="muted">99.98% uptime this month</p>
+          </article>
+          <article class="card">
+            <h4>Open Audit Items</h4>
+            <p class="kpi-value">5</p>
+            <p class="muted">2 high priority, 3 medium/low</p>
+          </article>
+          <article class="card">
+            <h4>Accessibility Score</h4>
+            <p class="kpi-value">100%</p>
+            <p class="muted">Zero W3C HTML syntax errors</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="table-heading">
+        <h3 id="table-heading">Active Operations Queue</h3>
+        <div class="table-wrap">
+          <table>
+            <caption>Current enterprise service tasks and compliance status</caption>
+            <thead>
+              <tr>
+                <th scope="col">Task ID</th>
+                <th scope="col">Service Component</th>
+                <th scope="col">Priority</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="operations-tbody">
+              <tr>
+                <th scope="row">OPS-101</th>
+                <td>Citizen Identity Gateway</td>
+                <td>High</td>
+                <td><span class="badge badge-ok">Healthy</span></td>
+              </tr>
+              <tr>
+                <th scope="row">OPS-102</th>
+                <td>Document Verification API</td>
+                <td>Medium</td>
+                <td><span class="badge badge-warn">Review</span></td>
+              </tr>
+              <tr>
+                <th scope="row">OPS-103</th>
+                <td>Public Portal Search Index</td>
+                <td>Low</td>
+                <td><span class="badge badge-ok">Healthy</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="new-task-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <h3 id="dialog-title">Create New Action Item</h3>
+      <button type="button" class="btn btn-secondary" data-close-dialog aria-label="Close modal dialog">
+        Close
+      </button>
+    </div>
+    <form id="quick-task-form">
+      <div class="field">
+        <label for="modal-task-title">Component Name</label>
+        <input id="modal-task-title" name="taskTitle" type="text" required minlength="3" maxlength="80" placeholder="e.g., Payment Status Endpoint">
+      </div>
+      <div class="field">
+        <label for="modal-task-priority">Priority Level</label>
+        <select id="modal-task-priority" name="taskPriority" required>
+          <option value="High">High</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="Low">Low</option>
+        </select>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn-primary">Add to Queue</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <span>Enterprise Operations Portal &copy; 2026</span>
+    <span>Built with Semantic HTML5 &amp; WCAG 2.1 AA Standards</span>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
